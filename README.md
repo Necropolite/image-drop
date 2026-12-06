@@ -1,63 +1,51 @@
 # Image Drop
 
-**Drop your files. Get organized JPEGs. Keep your originals.**
+Image Drop is a Windows app for getting pictures out of the files people send you and saving them as JPEGs. You can drop in pictures, folders, ZIP files, documents, or saved emails. It handles the conversion and keeps your originals.
 
-Image Drop is a Windows desktop app that takes the repetitive work out of preparing pictures. Put image files, folders, ZIP archives, documents, or saved emails into a drop folder. Image Drop finds the supported pictures, converts them to JPEG, and opens the finished batch.
+I wanted something you could install and use without having to unpack everything or copy pictures out of documents by hand.
 
-There is no need to unpack archives or copy embedded pictures out of documents and emails by hand.
+Version 0.1.0 is still a review build. There isn't a public download yet. The installer is unsigned, and automatic updates are turned off for now.
 
-> **Current status:** Version 0.1.0 is a review build. The installer is unsigned, automatic updates are disabled, and a public download has not been published.
+## Installing it
 
-## Getting started
+You'll need a 64-bit Windows 10 or Windows 11 computer. Python and the conversion libraries are included in the installer.
 
-### Requirements
+Run `Image-Drop-Setup.exe` from your trusted copy of the release files and follow the setup steps. You can choose which desktop shortcuts you want:
 
-- A 64-bit Windows 10 or Windows 11 computer.
-- For linked Asteris Keystone imports: .NET Framework 4.8, Microsoft Edge WebView2 Runtime, and an internet connection.
+- **Image Drop** opens the app.
+- **Drop Images Here** opens the folder where you put your files.
 
-The installer includes the application's Python runtime and conversion libraries. You do not need to install Python to use Image Drop.
+Both boxes start checked, but you can choose either one, both, or neither. There's a separate option to start Image Drop when you sign in to Windows. That one starts unchecked.
 
-### Install
+You can also open Image Drop from the Start menu.
 
-1. Run `Image-Drop-Setup.exe` from your trusted copy of the release files.
-2. Choose the desktop shortcuts you want:
-   - **Image Drop** opens the application.
-   - **Drop Images Here** opens the input folder.
-3. Optionally enable **Start Image Drop when I sign in**.
-4. Finish setup and open Image Drop.
+## Using it
 
-The two desktop shortcuts have independent checkboxes. You can select either, both, or neither; both are selected by default. Startup at sign-in is off by default. The app is also available from the Start menu.
+1. Open Image Drop.
+2. Click **Open Drop Folder**, or use the **Drop Images Here** shortcut.
+3. Put your files in that folder.
+4. Leave the app running while it works.
 
-### Convert your first batch
+When it's finished, the folder containing your JPEGs opens automatically.
 
-1. Save or download your source files normally.
-2. Open Image Drop and click **Open Drop Folder**.
-3. Put your files or folders into **Drop Images Here**.
-4. Keep Image Drop running while it processes them.
-5. The finished JPEG batch opens automatically when conversion completes.
+You can drop in several files at once. Image Drop waits for files to finish copying, puts the results in dated batches, and keeps the folder structure where it can. It also corrects picture orientation when that information is available and gives duplicate filenames different names so they don't overwrite each other. Transparent backgrounds become white when saved as JPEGs.
 
-Image Drop waits for files to finish copying before processing them. It creates dated output batches, preserves useful folder structure where practical, corrects photo orientation when metadata is available, and avoids overwriting duplicate filenames. Transparent areas are placed on a white background for JPEG output.
+## What you can put in it
 
-## Supported inputs
+- JPG/JPEG, PNG, HEIC/HEIF, WebP, TIFF, and BMP pictures.
+- Folders, including folders inside other folders.
+- ZIP files, including nested ZIPs and Deflate64 ZIPs.
+- DOCX and PDF files with embedded pictures.
+- Saved EML and Outlook MSG emails with attached or inline pictures.
+- Supported Asteris Keystone share emails, using the included viewer.
 
-| Input | What Image Drop does |
-| --- | --- |
-| JPG/JPEG, PNG, HEIC/HEIF, WebP, TIFF, BMP | Converts supported images to JPEG. |
-| Folders and nested folders | Searches their contents recursively. |
-| ZIP archives | Processes supported contents, including nested ZIPs and Deflate64 compression. |
-| DOCX documents | Extracts supported embedded pictures in document order. |
-| PDF documents | Extracts embedded raster pictures at their embedded resolution where possible. |
-| Saved EML emails | Extracts supported inline and attached pictures. |
-| Saved Outlook MSG emails | Extracts supported picture attachments, including inline pictures stored as attachments. |
-| Supported Asteris Keystone share emails | Uses the bundled viewer to retrieve the study's JPEG export. |
+For documents and emails, it pulls out the pictures stored in the file. It doesn't take screenshots of the pages. If a PDF already has several pictures combined into one image, it may only be able to recover that combined image.
 
-Documents and emails are treated as picture containers. Image Drop does not turn their text or whole pages into screenshots. If several pictures have been flattened into one image, separate originals may not be recoverable.
-
-Videos, older `.doc` files, DICOM studies, and other unsupported formats are not converted. Sources that cannot be completed successfully are retained in **Needs Attention**.
+It doesn't convert videos, old `.doc` files, or DICOM studies. Files it can't finish go into **Needs Attention** so you can check them yourself.
 
 ## Where your files go
 
-By default, Image Drop keeps its working files inside your Windows Pictures folder:
+Everything is kept under **Image Drop** in your Windows Pictures folder:
 
 ```text
 Pictures/
@@ -70,43 +58,42 @@ Pictures/
     └── job-history.jsonl
 ```
 
-| Folder | Purpose |
-| --- | --- |
-| **Drop Images Here** | The input folder watched while the app is running. |
-| **Finished** | JPEG output, grouped into dated batches. |
-| **Originals Archive** | Unchanged source files moved here after successful processing. |
-| **Needs Attention** | Sources that are unsupported, damaged, or could not be completed successfully. |
+- **Drop Images Here** is where you put files for the app to process.
+- **Finished** holds the converted JPEGs.
+- **Originals Archive** holds the original files after a successful conversion. They're moved here unchanged.
+- **Needs Attention** holds files that were damaged, unsupported, or had a problem during processing.
 
-The folders stay separate. **View History** shows completed jobs, failures, and useful error details. A source with processing errors can have partial JPEG output, so check its history before treating the batch as complete.
+Those folders stay separate. You can use **View History** to see what happened with a file. If something only converted partway, check the history before assuming you have all the pictures.
 
-## Privacy and linked studies
+## A few things to know
 
-Normal image conversion and extraction from saved files happen on your computer. Image Drop does not upload those files to a conversion service or connect to your email account.
+Regular conversion happens on your computer. Image Drop doesn't upload your files to a conversion service or sign in to your email account. You save the email first, then drop that saved file into the folder.
 
-Linked Keystone imports are different: they contact Asteris to retrieve a shared study. Dropping a supported saved email while the app is running can open its study link and accept the provider's terms. Use only studies you are authorized to access. Existing linked emails present when the app starts are not opened automatically; their attached pictures can still convert.
+Keystone study links do need an internet connection. That feature uses .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. Dropping a supported share email while the app is running can open the study and accept Asteris's terms, so only use studies you have permission to access. Linked emails already waiting in the folder when the app starts aren't opened automatically, although their attachments can still convert.
 
-If a linked import fails, export JPEGs or a ZIP through the original provider viewer and drop that download into Image Drop. Other providers' links are not opened automatically. Preserve original study files; exported JPEGs are convenience copies.
+If that import doesn't work, open the original provider viewer, download JPEGs or a ZIP, and drop those into Image Drop. Other providers' links aren't opened automatically. Keep the original study files; the JPEGs are just copies for convenience.
 
-## Troubleshooting
+The checksum supplied with the installer lets you check whether the file has changed. It doesn't prove who published it. This review build is unsigned, and the separate update channel still needs to be set up.
 
-- **Nothing happens:** Make sure Image Drop is running and that the source has finished downloading or copying.
-- **A file needs attention:** Open **Needs Attention** and check **View History**. Keep the original for diagnosis or another attempt.
-- **A document produced fewer pictures than expected:** Some files contain flattened page images, external links, or unsupported embedded content.
-- **The Keystone viewer cannot open:** Check its .NET Framework and WebView2 requirements, or use the original provider viewer to export the pictures.
+## If something goes wrong
 
-See the [User Guide](USER_GUIDE.md) for more detail.
+First, make sure the app is running and the file has finished downloading or copying. Then check **Needs Attention** and **View History**. Keep the original file if you need to try again or work out what happened.
 
-## Updates and uninstalling
+Some documents store pictures as links or combine them into one image. Image Drop can only extract the supported pictures actually stored in the file.
 
-Automatic updates are disabled in this review build until an independent Image Drop release channel is configured and verified. The installer is unsigned; a supplied SHA-256 checksum can detect changes to a file, but it does not verify the publisher.
+If the Keystone viewer won't open, check that .NET Framework 4.8 and WebView2 are installed. You can still download the pictures through the original viewer and drop those in instead.
 
-Running the trusted installer again repairs the application. Uninstall through Windows Settings or the Start menu entry. Repair and uninstall preserve Image Drop's separate Pictures folders and job history.
+There's more detail in the [User Guide](USER_GUIDE.md).
 
-## Development
+## Repairing or removing it
 
-The app uses Python, Pillow, and format-specific extraction libraries. The linked-study viewer is a .NET Framework application using WebView2. Windows packaging uses PyInstaller and Inno Setup.
+You can run the trusted installer again to repair the app. To remove it, use Windows Settings or its Start menu uninstall entry. Repairing or uninstalling leaves your Pictures folders and job history in place.
 
-From the project directory, install the [Python dependencies](internal/requirements.txt), then run the automated checks:
+## Working on the code
+
+The main app is Python. The Keystone viewer uses .NET Framework and WebView2. The Windows build uses PyInstaller and Inno Setup.
+
+From the project folder, install the [dependencies](internal/requirements.txt) and run the checks:
 
 ```powershell
 python -m pip install -r internal/requirements.txt
@@ -115,16 +102,14 @@ python -m unittest discover -s tests -v
 python internal/src/main.py --self-test
 ```
 
-To build the helper, app, and installer, install the .NET SDK and Inno Setup, then use the [build script](internal/scripts/build_image_drop.ps1):
+With the .NET SDK and Inno Setup installed, the [build script](internal/scripts/build_image_drop.ps1) builds the viewer, app, and installer:
 
 ```powershell
 .\internal\scripts\build_image_drop.ps1 -InnoCompiler "C:\path\to\ISCC.exe"
 ```
 
-The installer is written to `installer-output/Image-Drop-Setup.exe`, alongside its SHA-256 checksum. Build and validation details are recorded in [FEATURE_PARITY.txt](FEATURE_PARITY.txt), including capabilities still awaiting live acceptance testing. A passing startup self-test does not prove that a live provider export works.
+The installer and its checksum end up in `installer-output/`. [FEATURE_PARITY.txt](FEATURE_PARITY.txt) records what's been tested and what still needs checking with real files or a live study. A startup check passing doesn't mean a live Keystone download has been tested.
 
-### Project origin
+Image Drop is based on Dad Image Tool, starting from revision `5378a6b81079cd1a5a4052d84d78698a5b8280cb`. It has its own install folder, data folders, Windows identity, and release settings. Dad Image Tool stays separate.
 
-Image Drop is an independent adaptation of Dad Image Tool, based on source revision `5378a6b81079cd1a5a4052d84d78698a5b8280cb`. It uses its own installation directory, data folders, Windows identity, and release configuration. The original application and releases remain separate.
-
-The `browser/` directory contains an early interface experiment. The current product is the installable Windows application.
+The `browser/` folder is an earlier experiment. The app we're building now installs on Windows.
