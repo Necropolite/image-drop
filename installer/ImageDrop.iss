@@ -7,6 +7,8 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppName}
 AppComments={#MyProductDescription}
+LicenseFile=..\LICENSE
+InfoBeforeFile=PrivacyNotice.txt
 DefaultDirName={localappdata}\Image Drop
 DefaultGroupName=Image Drop
 DisableDirPage=yes
@@ -42,7 +44,7 @@ Type: files; Name: "{app}\Image Drop.exe.update"
 Type: files; Name: "{app}\Image Drop.exe.backup"
 
 [Files]
-Source: "..\dist\Image Drop\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\release\Image Drop\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Dirs]
 Name: "{code:GetDropFolder}"

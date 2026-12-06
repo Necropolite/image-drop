@@ -1,0 +1,12 @@
+{
+  "libheif": "1.23.7",
+  "HEIF": "x265 HEVC encoder (4.3+1-e9b8812)",
+  "AVIF": "",
+  "encoders": {
+    "x265": "x265 HEVC encoder (4.3+1-e9b8812)",
+    "mask": "mask"
+  },
+  "decoders": {
+    "libde265": "libde265 HEVC decoder, version 1.1.3"
+  }
+}

@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import unittest
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,6 +23,15 @@ from version import (
 
 
 class BrandingTests(unittest.TestCase):
+    def test_helper_build_metadata_uses_the_application_version(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as temp:
+            subprocess.run([sys.executable, str(root / "internal/src/build_version_info.py")], cwd=temp, check=True)
+            props = ET.parse(Path(temp) / "build/ImageDrop.Version.props").getroot()
+            self.assertEqual(props.findtext("PropertyGroup/Product"), APP_NAME)
+            self.assertEqual(props.findtext("PropertyGroup/InformationalVersion"), APP_VERSION)
+            self.assertEqual(props.findtext("PropertyGroup/IncludeSourceRevisionInInformationalVersion"), "false")
+
     def test_image_drop_does_not_reuse_original_app_identity(self) -> None:
         import watcher_support
         import ui_assets

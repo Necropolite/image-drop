@@ -52,6 +52,18 @@ def render_version_info() -> str:
 def main() -> None:
     output = Path(sys.argv[1] if len(sys.argv) > 1 else "version_info.txt")
     output.write_text(render_version_info(), encoding="utf-8")
+    props = Path("build/ImageDrop.Version.props")
+    props.parent.mkdir(parents=True, exist_ok=True)
+    props.write_text(
+        '<Project><PropertyGroup>'
+        f'<Version>{APP_VERSION}</Version>'
+        f'<AssemblyVersion>{APP_VERSION}.0</AssemblyVersion>'
+        f'<FileVersion>{APP_VERSION}.0</FileVersion>'
+        f'<InformationalVersion>{APP_VERSION}</InformationalVersion>'
+        '<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>'
+        f'<Product>{APP_NAME}</Product><Company>{APP_NAME}</Company>'
+        '</PropertyGroup></Project>\n', encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

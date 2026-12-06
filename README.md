@@ -4,7 +4,7 @@ Image Drop is a Windows app for getting pictures out of the files people send yo
 
 I wanted something you could install and use without having to unpack everything or copy pictures out of documents by hand.
 
-Version 0.1.0 is still a review build. There isn't a public download yet. The installer is unsigned, and automatic updates are turned off for now.
+Version 0.1.1 is being prepared for an open-source release. Review builds are unsigned, and automatic updates are turned off for now. Signed releases will be labeled separately if the signing application is accepted.
 
 ## Installing it
 
@@ -96,7 +96,7 @@ The main app is Python. The Keystone viewer uses .NET Framework and WebView2. Th
 From the project folder, install the [dependencies](internal/requirements.txt) and run the checks:
 
 ```powershell
-python -m pip install -r internal/requirements.txt
+python -m pip install -r requirements-lock.txt
 $env:PYTHONPATH = (Resolve-Path internal/src).Path
 python -m unittest discover -s tests -v
 python internal/src/main.py --self-test
@@ -113,3 +113,13 @@ The installer and its checksum end up in `installer-output/`. [FEATURE_PARITY.tx
 Image Drop is based on Dad Image Tool, starting from revision `5378a6b81079cd1a5a4052d84d78698a5b8280cb`. It has its own install folder, data folders, Windows identity, and release settings. Dad Image Tool stays separate.
 
 The `browser/` folder is an earlier experiment. The app we're building now installs on Windows.
+
+## License
+
+Image Drop's own code is available under the [GNU Affero General Public License, version 3](LICENSE), identified as AGPL-3.0-only. You can use it, change it, and share it under that license. Third-party code keeps its own license; see [the dependency notices](THIRD_PARTY_NOTICES.md).
+
+## Code signing policy
+
+We're preparing an application to SignPath Foundation. No approval or signing certificate has been granted yet. See the [code signing policy](CODE_SIGNING.md) for the proposed approver, build rules and signing restrictions, and the [privacy policy](PRIVACY.md) for local files and linked-study access.
+
+If you'd like to help with the project, see [CONTRIBUTING.md](CONTRIBUTING.md). Please follow [SECURITY.md](SECURITY.md) when reporting a security issue.

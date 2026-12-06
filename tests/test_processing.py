@@ -98,15 +98,14 @@ class ProcessingTests(ImageDropTestCase):
         self.assertTrue((result.output_dir / "client-pictures" / "side.jpg").exists())
 
     def test_deflate64_zip_can_be_processed_without_manual_extraction(self) -> None:
-        # Importing zipfile64.zipfile patches Python's standard zipfile module.
-        import zipfile64.zipfile  # noqa: F401
+        from zip_support import enable_extended_zip_support
+        from tests.deflate64_fixture import write_archive
+        enable_extended_zip_support()
 
         first = self.make_image(self.root / "source" / "front.jpg", image_format="JPEG")
         second = self.make_image(self.root / "source" / "side.jpg", image_format="JPEG")
         archive = self.root / "client-deflate64.zip"
-        with zipfile.ZipFile(archive, "w", compression=9) as zip_file:
-            zip_file.write(first, arcname="front.jpg")
-            zip_file.write(second, arcname="side.jpg")
+        write_archive(archive, {"front.jpg": first.read_bytes(), "side.jpg": second.read_bytes()})
 
         result = self.process(archive)
 

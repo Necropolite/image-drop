@@ -1,4 +1,4 @@
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.1.1"
 APP_NAME = "Image Drop"
 PRODUCT_DESCRIPTION = "Automatic image converter"
 BRAND_NAME = "Image Drop"

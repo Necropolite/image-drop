@@ -1,0 +1,17 @@
+Image Drop keeps normal image conversion on your computer.
+
+Your input files, finished JPEGs, originals and job history are stored locally.
+The app does not upload them to a conversion service or sign in to your email.
+
+If you drop a supported Asteris Keystone share email while the app is running,
+Image Drop can open that study link and download JPEGs through Asteris. This can
+accept the provider's terms. Only use studies you have permission to access.
+You can instead download JPEGs or a ZIP yourself and drop those files into the app.
+
+Image Drop adds no analytics or advertising. Microsoft WebView2 and the study
+provider have their own privacy practices. Automatic updates are off in this build.
+
+Setup lets you choose desktop shortcuts and whether to start the app at sign-in.
+Uninstalling the app leaves your picture folders and job history in place.
+
+The full privacy policy and third-party notices are included with the app.

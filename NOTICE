@@ -1,0 +1,14 @@
+Image Drop
+Copyright (C) 2026 Clint Ramey and contributors.
+
+Image Drop's own code is licensed under GNU AGPL version 3 only.
+See LICENSE for the complete terms.
+
+This project is an independent adaptation of Necropolite/dad-image-tool,
+starting from revision 5378a6b81079cd1a5a4052d84d78698a5b8280cb.
+
+Third-party software retains its own copyrights and licenses.
+See THIRD_PARTY_NOTICES.md and third_party/ for notices and source information.
+
+The project is preparing a SignPath Foundation application. No acceptance,
+certificate assignment or Foundation signature is claimed by this notice.
