@@ -52,8 +52,14 @@ jobs:
         run: |
           python -m pip install -r requirements-lock.txt
           if ($LASTEXITCODE) { throw 'Dependency installation failed.' }
-          choco install innosetup --version=6.7.3 --no-progress -y
-          if ($LASTEXITCODE) { throw 'Inno Setup installation failed.' }
+          $tool=Join-Path $env:RUNNER_TEMP 'innosetup-6.7.3.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe' -OutFile $tool
+          if ((Get-FileHash $tool -Algorithm SHA256).Hash.ToLower() -ne '9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732') { throw 'Inno Setup download hash mismatch.' }
+          if ((Get-AuthenticodeSignature $tool).Status -ne 'Valid') { throw 'Inno Setup vendor signature invalid.' }
+          $dir=Join-Path $env:RUNNER_TEMP 'inno'
+          $p=Start-Process $tool -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CURRENTUSER','/NOICONS',('/DIR="'+$dir+'"') -WindowStyle Hidden -Wait -PassThru
+          if ($p.ExitCode) { throw 'Inno Setup installation failed.' }
+          "INNO_COMPILER=$dir\ISCC.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Read version
         id: version
         shell: pwsh
@@ -63,9 +69,8 @@ jobs:
       - name: Build and test application
         shell: pwsh
         run: |
-          $compiler=Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup *\ISCC.exe" | Select-Object -First 1
-          if (-not $compiler) { throw 'Inno Setup not found.' }
-          ./internal/scripts/build_image_drop.ps1 -InnoCompiler $compiler.FullName -SkipInstaller
+          if (-not (Test-Path $env:INNO_COMPILER)) { throw 'Inno Setup not found.' }
+          ./internal/scripts/build_image_drop.ps1 -InnoCompiler $env:INNO_COMPILER -SkipInstaller
           if ($LASTEXITCODE) { throw 'Application build failed.' }
           New-Item -ItemType Directory -Path signing-input -Force | Out-Null
           Copy-Item 'dist/release/Image Drop/Image Drop.exe' 'signing-input/Image Drop.exe'
@@ -104,8 +109,7 @@ jobs:
       - name: Compile and validate installer
         shell: pwsh
         run: |
-          $compiler=Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup *\ISCC.exe" | Select-Object -First 1
-          & $compiler.FullName installer/ImageDrop.iss
+          & $env:INNO_COMPILER installer/ImageDrop.iss
           if ($LASTEXITCODE) { throw 'Installer compilation failed.' }
           ./internal/scripts/test_installer_upgrade.ps1 -CandidateInstaller 'installer-output/Image-Drop-Setup.exe' -TestRoot "$env:RUNNER_TEMP/image-drop-install-qa"
       - name: Upload installer for origin verification
