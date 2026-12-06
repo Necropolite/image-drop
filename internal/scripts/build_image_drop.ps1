@@ -16,7 +16,7 @@ try {
     if ($LASTEXITCODE) { throw 'Study viewer build failed.' }
     python internal\src\build_installer_config.py
     if ($LASTEXITCODE) { throw 'Installer metadata generation failed.' }
-    python -m PyInstaller --add-data 'build/asteris-viewer;asteris-viewer' --add-data 'third_party;third_party' --add-data 'LICENSE;legal' --add-data 'PRIVACY.md;legal' --add-data 'THIRD_PARTY_NOTICES.md;legal' --add-data 'CODE_SIGNING.md;legal' --distpath dist/release --workpath build/pyinstaller-signpath --noconfirm --clean --onedir --windowed --name 'Image Drop' --icon Image-Drop.ico --version-file version_info.txt --exclude-module zipfile64 --collect-all pillow_heif --collect-all inflate64 --collect-all pymupdf --collect-all extract_msg internal\src\main.py
+    python -m PyInstaller --add-data 'build/asteris-viewer;asteris-viewer' --add-data 'third_party;third_party' --add-data 'LICENSE;legal' --add-data 'PRIVACY.md;legal' --add-data 'THIRD_PARTY_NOTICES.md;legal' --add-data 'CODE_SIGNING.md;legal' --distpath dist/release --workpath build/pyinstaller-release-clean --noconfirm --clean --onedir --windowed --name 'Image Drop' --icon Image-Drop.ico --version-file version_info.txt --exclude-module zipfile64 --collect-all pillow_heif --collect-all inflate64 --collect-all pymupdf --collect-all extract_msg internal\src\main.py
     if ($LASTEXITCODE) { throw 'Application packaging failed.' }
     $smoke = Start-Process -FilePath 'dist\release\Image Drop\Image Drop.exe' -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru
     if ($smoke.ExitCode) { throw 'Packaged application self-test failed.' }

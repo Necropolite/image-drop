@@ -23,7 +23,7 @@ The exact tested package versions, upstream links, source archive URLs and SHA-2
 | packaging | 26.3 | [LICENSE](third_party/packaging/LICENSE), [LICENSE.APACHE](third_party/packaging/LICENSE.APACHE), [LICENSE.BSD](third_party/packaging/LICENSE.BSD) |
 | pcodedmp | 1.2.6 | [LICENSE](third_party/pcodedmp/LICENSE) |
 | pefile | 2024.8.26 | [LICENSE](third_party/pefile/LICENSE) |
-| pillow | 12.3.0 | [LICENSE](third_party/pillow/LICENSE) |
+| pillow | 13.0.0 | [pillow-13.0.0.dist-info_licenses_LICENSE](third_party/pillow/pillow-13.0.0.dist-info_licenses_LICENSE) |
 | pillow-heif | 1.9.0 | [LICENSE.txt](third_party/pillow-heif/LICENSE.txt), [pillow_heif-1.9.0.dist-info_licenses_LICENSES_bundled.txt](third_party/pillow-heif/pillow_heif-1.9.0.dist-info_licenses_LICENSES_bundled.txt) |
 | pycparser | 3.0 | [LICENSE](third_party/pycparser/LICENSE) |
 | pyinstaller | 6.22.2 | [COPYING.txt](third_party/pyinstaller/COPYING.txt) |
@@ -51,5 +51,3 @@ The exact tested package versions, upstream links, source archive URLs and SHA-2
 The project source release includes Image Drop's application code, helper, tests, packaging scripts, lock file, policies, notices, and dependency source inventory. Public binary releases must also make the matching dependency/native-code source available as required by their licenses. The preparation checklist tracks this; package metadata alone is not a claim of complete source-license compliance.
 
 No zipfile64 code is included in the new build. Deflate64 reading uses an independently written adapter over the LGPL-licensed inflate64 library.
-
-The prepared dependency-source release bundle contains the exact Python source archives and the native versions recorded in [native-sources.json](third_party/native-sources.json), with SHA-256 values. The MuPDF archive includes its third-party source trees. Publish that bundle alongside the matching installer and project source.

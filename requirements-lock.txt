@@ -16,7 +16,7 @@ oletools==0.60.2
 packaging==26.3
 pcodedmp==1.2.6
 pefile==2024.8.26
-pillow==12.3.0
+pillow==13.0.0
 pillow-heif==1.9.0
 pycparser==3.0
 pyinstaller==6.22.2

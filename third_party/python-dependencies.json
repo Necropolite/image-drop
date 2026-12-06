@@ -370,27 +370,28 @@
   },
   {
     "name": "pillow",
-    "version": "12.3.0",
+    "version": "13.0.0",
     "license_expression": "MIT-CMU",
     "license_metadata": null,
     "notice_files": [
-      "third_party/pillow/LICENSE"
+      "third_party/pillow/pillow-13.0.0.dist-info_licenses_LICENSE"
     ],
     "project_urls": [
       "Release notes, https://pillow.readthedocs.io/en/stable/releasenotes/index.html",
       "Changelog, https://github.com/python-pillow/Pillow/releases",
       "Documentation, https://pillow.readthedocs.io",
-      "Funding, https://tidelift.com/subscription/pkg/pypi-pillow?utm_source=pypi-pillow&utm_medium=pypi",
-      "Homepage, https://python-pillow.github.io",
+      "Funding, https://tidelift.com/lifter/search/pypi/pillow",
+      "Homepage, https://python-pillow.org",
       "Mastodon, https://fosstodon.org/@pillow",
+      "Security, https://pillow.readthedocs.io/en/stable/handbook/security.html",
       "Source, https://github.com/python-pillow/Pillow"
     ],
-    "pypi": "https://pypi.org/project/pillow/12.3.0/",
+    "pypi": "https://pypi.org/project/pillow/13.0.0/",
     "source_archives": [
       {
-        "filename": "pillow-12.3.0.tar.gz",
-        "url": "https://files.pythonhosted.org/packages/1c/3d/bb7fca845737cf9d7dbde16ed1843984665ff2e0a518f5db43e77ec540b9/pillow-12.3.0.tar.gz",
-        "sha256": "3b8182a766685eaa002637e28b4ec8d6b18819a0c71f579bf0dbaa5830297cce"
+        "filename": "pillow-13.0.0.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+        "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"
       }
     ]
   },

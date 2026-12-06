@@ -6,7 +6,7 @@ This is a draft for Clint to review and use in SignPath's application. It has no
 
 **Maintainer:** Clint Ramey, GitHub [Necropolite](https://github.com/Necropolite)
 
-**Repository:** Intended public repository: `https://github.com/Necropolite/image-drop`. Confirm that this repository is published and accessible before submitting.
+**Repository:** [Necropolite/image-drop](https://github.com/Necropolite/image-drop), published publicly under AGPL-3.0-only. Attach the successful hosted-build and current unsigned-review-release links before submitting.
 
 **License:** AGPL-3.0-only for Image Drop's own code. Dependencies retain their respective open-source licenses. Image Drop does not offer commercial dual licensing. PyMuPDF and some native codec projects offer alternative commercial licensing upstream; Image Drop uses their open-source distributions and should disclose this if SignPath needs clarification of its dependency conditions.
 

@@ -20,7 +20,7 @@ Create two artifact configurations from `application-binaries.xml` and `installe
 
 Link the project to GitHub's trusted build system. Restrict production origin to this repository and its reviewed default branch. Configure the SignPath policy to require human approval of **every** signing request. Assign Clint Ramey as proposed approver only after he confirms that role in the service.
 
-Create the GitHub environment `release-signing`, restrict it to `main`, and require approval by the maintainer. Do not enable signing until these restrictions have been checked. Some personal-repository approval settings differ by GitHub plan; if an environment gate cannot enforce the intended approval, leave signing disabled and resolve it with SignPath first. SignPath's own approval gate remains required.
+The GitHub environment `release-signing` has been created with a `main` branch restriction and required review by Necropolite. `SIGNPATH_ENABLED` is explicitly false. Do not enable signing until these restrictions have been checked. Some personal-repository approval settings differ by GitHub plan; if an environment gate cannot enforce the intended approval, leave signing disabled and resolve it with SignPath first. SignPath's own approval gate remains required.
 
 Set repository/environment variables:
 
