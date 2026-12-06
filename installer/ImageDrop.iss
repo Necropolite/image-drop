@@ -28,7 +28,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 
 [Tasks]
-Name: "desktopicon"; Description: "Create desktop shortcuts"; GroupDescription: "Shortcuts:"
+Name: "desktopapp"; Description: "Create an Image Drop desktop shortcut"; GroupDescription: "Desktop shortcuts:"
+Name: "desktopdrop"; Description: "Create a Drop Images Here desktop shortcut"; GroupDescription: "Desktop shortcuts:"
 Name: "startup"; Description: "Start Image Drop when I sign in"; GroupDescription: "Startup:"; Flags: unchecked
 
 ; Remove only program-runtime files from previous builds before copying the
@@ -50,8 +51,8 @@ Name: "{code:GetArchiveFolder}"
 Name: "{code:GetAttentionFolder}"
 
 [Icons]
-Name: "{autodesktop}\Image Drop"; Filename: "{app}\Image Drop.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Image Drop.exe"; IconIndex: 0; Comment: "Image Drop"; Tasks: desktopicon
-Name: "{autodesktop}\Drop Images Here"; Filename: "{code:GetDropFolder}"; Comment: "Drop images here for conversion"; Tasks: desktopicon
+Name: "{autodesktop}\Image Drop"; Filename: "{app}\Image Drop.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Image Drop.exe"; IconIndex: 0; Comment: "Image Drop"; Tasks: desktopapp
+Name: "{autodesktop}\Drop Images Here"; Filename: "{code:GetDropFolder}"; Comment: "Drop images here for conversion"; Tasks: desktopdrop
 Name: "{autostartup}\Image Drop"; Filename: "{app}\Image Drop.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Image Drop.exe"; IconIndex: 0; Comment: "Image Drop"; Tasks: startup
 Name: "{group}\Image Drop"; Filename: "{app}\Image Drop.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Image Drop.exe"; IconIndex: 0
 Name: "{group}\Uninstall Image Drop"; Filename: "{uninstallexe}"

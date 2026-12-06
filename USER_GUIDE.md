@@ -4,7 +4,7 @@
 
 Image Drop is for 64-bit Windows 10 or later. Linked Keystone imports require .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. This review build is not yet a public release, and its installer is unsigned. Only install a copy whose source you trust; a SHA-256 checksum detects a changed file but does not verify its publisher.
 
-Run **Image-Drop-Setup.exe** and follow setup. Desktop shortcuts are optional. **Start Image Drop when I sign in** is optional and off by default. You can open the app from the Start menu at any time.
+Run **Image-Drop-Setup.exe** and follow setup. The installer has separate checkboxes for the **Image Drop** desktop shortcut and the **Drop Images Here** desktop shortcut, so you can choose either, both, or neither. Both are selected by default. **Start Image Drop when I sign in** is a separate option and off by default. You can open the app from the Start menu at any time.
 
 ## Convert your files
 
