@@ -23,6 +23,8 @@ try {
     if ($SkipInstaller) { return }
     & $InnoCompiler 'installer\ImageDrop.iss'
     if ($LASTEXITCODE) { throw 'Installer compilation failed.' }
+    python internal\scripts\normalize_installer_metadata.py 'installer-output\Image-Drop-Setup.exe'
+    if ($LASTEXITCODE) { throw 'Installer identity normalization failed.' }
     $setup = Get-Item 'installer-output\Image-Drop-Setup.exe'
     $hash = (Get-FileHash -LiteralPath $setup.FullName -Algorithm SHA256).Hash.ToLower()
     "$hash  $($setup.Name)" | Set-Content ($setup.FullName + '.sha256') -Encoding ascii

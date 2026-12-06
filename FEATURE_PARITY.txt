@@ -1,38 +1,37 @@
-Image Drop capability status - December 6, 2026
+Image Drop capability and acceptance status - 0.1.1
 
-Requirement: retain Dad Image Tool processing capabilities in an independent
-Windows app. This is a local review build, not a published or signed release.
+Retain Dad Image Tool's processing capabilities in a separate Windows app.
+The project is now open source under AGPL-3.0-only and preparing a SignPath
+Foundation application. Review builds remain unsigned; signing is not approved.
 
-67 automated tests pass. 12 core modules match the original source exactly after
-product-name and identity substitutions. Packaging includes the renamed Keystone
-viewer, and its runtime availability self-test passes on this computer.
+Current validation:
+- 71 automated tests pass with the locked Pillow 13.0.0 / pillow-heif 1.9.0 build.
+- The bundled HEIC decoder reports libheif 1.23.7.
+- Deflate64 streaming, seek, CRC and normal ZIP-method regression checks pass.
+- Project-owned helper/app metadata is generated from the same version.
+- The packaged app and helper pass startup self-tests.
+- A GitHub-hosted build passed clean install, runtime replacement, repair,
+  uninstall and preservation of isolated user data/history.
+- Current signing XML validates against SignPath's published schema.
 
-Packaged watched-folder acceptance:
-- 14 inputs produced 20 JPEGs; all 15 original source files were preserved.
-- JPEG, PNG, BMP, WebP, TIFF, HEIC and HEIF.
-- Nested folders, nested ZIP and Deflate64 ZIP.
-- DOCX and PDF embedded pictures, EML inline and attached pictures.
-- Correct orientation and white flattening of transparency.
-- Batch grouping, finished output, originals archive and job history.
-- Corrupt image, unsupported file and unsafe ZIP: all three originals retained
-  in Needs Attention, with failure history recorded.
+Earlier 0.1.0 acceptance provides baseline coverage, not a claim of re-running
+every live workflow after the dependency update:
+- Packaged watcher: 14 inputs, 20 JPEGs, 15 originals preserved byte for byte.
+- JPEG/PNG/BMP/WebP/TIFF/HEIC/HEIF, DOCX/PDF/EML, nested folders and ZIPs,
+  Deflate64 ZIP, orientation and transparency.
+- Corrupt, unsupported and unsafe archive inputs retained in Needs Attention.
+- Clint reported real saved-email and linked-study workflows working.
 
-Installer acceptance:
-- Clean install, packaged self-test, runtime replacement, same-version repair,
-  uninstall, and data/history preservation passed in isolated directories.
-- No previous Image Drop release exists for a genuine version-upgrade test.
+Remaining limits:
+- Actual Foundation signing cannot be exercised before acceptance and account
+  configuration. No certificate or signature is claimed.
+- GitHub MFA is unconfirmed; Clint said he is not sure. Confirm/enable it before
+  applying, and enable SignPath MFA during account setup.
+- Native visual testing was previously blocked by desktop permissions. Clint
+  reviewed the application/installer and accepted the shortcut options.
+- No earlier public Image Drop release exists for a genuine version upgrade.
+- Startup at Windows sign-in has not been tested by signing out.
+- Live provider exports were not independently repeated after this dependency
+  update. Automated parser tests and startup checks are not a live export test.
 
-Retained but not fully accepted against live inputs:
-- Outlook MSG extraction has inherited automated coverage; a real Outlook-saved
-  MSG was not tested in the packaged watcher acceptance batch.
-- Keystone link parsing and workflow retain inherited tests. A live authorized
-  study export was not tested. Do not claim that startup tests prove live export.
-- Native visual and interaction review was blocked by desktop app permissions.
-- Startup-at-sign-in is an optional installer task; sign-out/sign-in was not tested.
-
-Automatic updates deliberately remain disabled until an independent Image Drop
-release channel is available and verified. The verified-download implementation
-is retained. The current installer is unsigned.
-
-Website work is explicitly excluded. Dad's app, installer and releases remain
-untouched. Final appearance and wording are for Clint to review.
+No website edits belong to this project task. Dad's original app stays untouched.

@@ -1,20 +1,21 @@
-Image Drop - independent Windows review build, version 0.1.0
+Image Drop - independent open-source Windows application, version 0.1.1
 
-Clint authorized a separate public-facing adaptation of Dad Image Tool, retaining
-its capabilities while removing the personal branding. The browser-only direction
-was superseded. The browser/ directory is an earlier design reference.
+Public source: https://github.com/Necropolite/image-drop
+License for project-owned code: AGPL-3.0-only. See LICENSE and NOTICE.
+Baseline: Necropolite/dad-image-tool revision
+5378a6b81079cd1a5a4052d84d78698a5b8280cb.
 
-Website editing, download-page creation and publication are explicitly outside
-this task. Another designated task will handle clintramey.dev. No website changes,
-remote repository creation, push or release publication occurred here.
+Clint authorized this separate public-facing adaptation and open-source release.
+Keep conversion capabilities and the separate drop, finished, originals and
+attention folders. Dad's application, installer, releases and data are separate.
+Website edits are excluded from this task.
 
-Original source: https://github.com/Necropolite/dad-image-tool
-Original revision: 5378a6b81079cd1a5a4052d84d78698a5b8280cb
+Version 0.1.1 adds declared licensing, notices/source materials, privacy and signing
+policies, matching helper metadata and a gated hosted signing workflow. It replaces
+the ZIP wrapper with an independently written inflate64 reader and updates the
+HEIF/Pillow pair. Signing and automatic updates remain disabled.
 
-This project has independent application names, data folders, installer AppId,
-mutex, taskbar identity and helper name. Automatic updates are disabled until an
-independent release channel is configured. Dad's installed app and releases remain
-separate. The installed Dad executable hash was unchanged by acceptance testing.
-
-See the user guide and the sibling Image-Drop-Build-Report.txt for validation and
-remaining limitations. Final visual design decisions remain Clint's.
+The browser/ directory is an earlier design reference, not the shipping product.
+Current runtime builds go into dist/release/Image Drop, keeping the earlier
+review runtime separate. See signpath/README.md and APPLICATION_DRAFT.md for the
+application preparation and remaining account/service checks.

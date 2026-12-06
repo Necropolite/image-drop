@@ -111,6 +111,8 @@ jobs:
         run: |
           & $env:INNO_COMPILER installer/ImageDrop.iss
           if ($LASTEXITCODE) { throw 'Installer compilation failed.' }
+          python internal/scripts/normalize_installer_metadata.py installer-output/Image-Drop-Setup.exe
+          if ($LASTEXITCODE) { throw 'Installer identity normalization failed.' }
           ./internal/scripts/test_installer_upgrade.ps1 -CandidateInstaller 'installer-output/Image-Drop-Setup.exe' -TestRoot "$env:RUNNER_TEMP/image-drop-install-qa"
       - name: Upload installer for origin verification
         id: installer
